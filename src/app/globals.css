@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --radius: 0.625rem;
+
+  /* Surfaces */
+  --background: #F6F7F9;
+  --surface: #FFFFFF;
+  --surface-sunken: #F0F2F5;
+  --border: #E4E7EC;
+  --border-strong: #D0D5DD;
+
+  /* Text */
+  --foreground: #101828;
+  --muted-foreground: #667085;
+  --subtle-foreground: #98A2B3;
+
+  /* Brand */
+  --primary: #2547D0;
+  --primary-hover: #1E3AAE;
+  --primary-tint: #EEF1FD;
+  --primary-foreground: #FFFFFF;
+
+  /* Status */
+  --success: #12B76A;
+  --success-tint: #ECFDF3;
+  --warning: #F79009;
+  --warning-tint: #FFFAEB;
+  --danger: #F04438;
+  --danger-tint: #FEF3F2;
+  --info: #2547D0;
+
+  /* Component tokens */
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-sunken);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-sunken);
+  --accent: var(--primary-tint);
+  --accent-foreground: var(--primary-hover);
+  --destructive: var(--danger);
+  --input: var(--border);
+  --ring: var(--primary);
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #344054;
+  --sidebar-border: #EAECF0;
+  --sidebar-active: var(--primary-tint);
+  --sidebar-active-foreground: var(--primary);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-tint: var(--primary-tint);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-mono-data);
+}
+
+:root {
+  --font-inter: "Inter", "Inter Placeholder", ui-sans-serif, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono-data: "JetBrains Mono", "JetBrains Mono Placeholder", ui-monospace, "SFMono-Regular",
+    Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+@theme inline {
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --animate-fade-in: fade-in 0.15s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Numeric / data emphasis: money, IDs, SKUs, IMEI, timestamps */
+.font-data {
+  font-family: var(--font-mono-data), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-feature-settings: "tnum" 1, "zero" 1;
+  font-variant-numeric: tabular-nums slashed-zero;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--primary-tint);
+  color: var(--primary-hover);
+}
+
+/* Thin, unobtrusive scrollbars for dense data views */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
